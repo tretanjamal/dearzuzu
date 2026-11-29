@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<meta name="theme-color" content="#2A2350">
+<meta name="mobile-web-app-capable" content="yes">
+<title>Dear Zuzu! Tulis Rumahmu untuk Sahabat Alien</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Crect x='4' y='10' width='40' height='28' rx='5' fill='%23FFF9EC' stroke='%232A2350' stroke-width='3.5'/%3E%3Cpath d='M6 12 L24 26 L42 12' fill='none' stroke='%232A2350' stroke-width='3'/%3E%3Ccircle cx='38' cy='12' r='7' fill='%235FD6A4' stroke='%232A2350' stroke-width='3'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="css/gaya.css">
+<script>
+/* pengaman ringan (pola Kafe Cilik): tanpa klik kanan, salin, potong, tempel, dan Ctrl+U, tanpa pemberitahuan. */
+(function () {
+  function cegah(e) { var t = e.target && e.target.tagName; if (t === 'INPUT' || (e.type === 'copy' && t === 'TEXTAREA')) return; e.preventDefault(); }
+  ['contextmenu', 'copy', 'cut', 'paste'].forEach(function (n) { document.addEventListener(n, cegah, true); });
+  document.addEventListener('keydown', function (e) { if ((e.ctrlKey || e.metaKey) && (e.key === 'u' || e.key === 'U' || e.keyCode === 85)) e.preventDefault(); }, true);
+})();
+</script>
+</head>
+<body>
+<div id="stage">
+  <div id="scene-root"></div>
+  <div id="cover"></div>
+</div>
+<div id="rotate"><svg viewBox="0 0 100 100" aria-hidden="true"><rect x="30" y="8" width="40" height="84" rx="8" fill="none" stroke="#FFF9EC" stroke-width="6"/><circle cx="50" cy="80" r="4" fill="#FFF9EC"/><path d="M84 40a30 30 0 0 1-10 34" fill="none" stroke="#FFCB3D" stroke-width="6" stroke-linecap="round"/></svg><div id="rotate-text"></div></div>
+<script src="js/data/strings.js"></script>
+<script src="config/kata.js"></script>
+<script src="config/ruangan.js"></script>
+<script src="config/umpan.js"></script>
+<script src="config/suara.js"></script>
+<script src="js/data/aset.js"></script>
+<script src="js/data/rekaman.js"></script>
+<script src="js/engine/util.js"></script>
+<script src="js/engine/tween.js"></script>
+<script src="js/engine/save.js"></script>
+<script src="js/engine/audio.js"></script>
+<script src="js/engine/scene.js"></script>
+<script src="js/engine/fullscreen.js"></script>
+<script src="js/engine/input.js"></script>
+<script src="js/engine/seni.js"></script>
+<script src="js/engine/ui.js"></script>
+<script src="js/engine/muat.js"></script>
+<script src="js/engine/adaptif.js"></script>
+<script src="js/engine/kalimat.js"></script>
+<script src="js/engine/printer.js"></script>
+<script src="js/engine/buku.js"></script>
+<script src="js/engine/eja.js"></script>
+<script src="js/engine/surat.js"></script>
+<script src="js/engine/sertifikat.js"></script>
+<script src="js/engine/kenalan.js"></script>
+<script src="js/scenes/judul.js"></script>
+<script src="js/scenes/cerita.js"></script>
+<script src="js/scenes/ruang.js"></script>
+<script src="js/scenes/impian.js"></script>
+<script src="js/scenes/rumahBumi.js"></script>
+<script src="js/scenes/album.js"></script>
+<script src="js/scenes/tamat.js"></script>
+<script src="js/scenes/hasilBelajar.js"></script>
+<script src="js/scenes/hasil.js"></script>
+<script src="js/main.js"></script>
+</body>
+</html>
