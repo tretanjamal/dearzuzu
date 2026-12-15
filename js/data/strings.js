@@ -161,14 +161,18 @@ window.STR = {
   /* kalimat Hasil Belajarku per tag (GDD 4), bahasa anak */
   /* keterampilan (GDD 4): awalan menurut status, supaya "Aku bisa" hanya untuk yang sudah dikuasai; *...* = bahasa Inggris */
   skill: {
-    eja: 'mengeja nama benda di rumah: *bed, lamp, sofa*.',
-    ada: 'menulis *There is a bed.*',
-    sifat: 'menulis *a big blue sofa* dan *The bed is blue.*',
-    letak: 'menulis letak benda: *The cat is under the table.*',
-    jamak: 'menulis benda yang banyak: *three ducks, two towels*.',
-    tanda: 'memulai kalimat dengan huruf kapital dan mengakhirinya dengan titik.',
-    teks: 'menulis surat pendek tentang ruangan di rumahku.'
+    eja: 'mengeja nama benda',
+    ada: 'menulis benda di ruangan',
+    sifat: 'menulis ukuran dan warna benda',
+    ukuran: 'menulis ukuran benda',
+    warna: 'menulis warna benda',
+    letak: 'menulis letak benda',
+    jamak: 'menulis jumlah benda',
+    tanda: 'memulai kalimat dengan huruf kapital dan mengakhirinya dengan titik',
+    teks: 'menulis surat tentang ruangan'
   },
+  /* contoh hanya untuk keterampilan yang belum dilatih; yang sudah dilatih memakai kalimat murid sendiri (js/engine/capaian.js) */
+  skillContoh: { eja: 'bed, lamp, sofa', ada: 'There is a bed.', sifat: 'The bed is blue.', letak: 'The cat is under the table.', jamak: 'There are three ducks.', teks: 'This is my bedroom.' },
   awalanSkill: { dikuasai: 'Aku bisa ', berkembang: 'Aku sedang belajar ', latihan: 'Ayo latih lagi: ', belum: 'Nanti aku belajar ' },
   status: { dikuasai: 'Dikuasai', berkembang: 'Berkembang', latihan: 'Ayo latih lagi', belum: 'Belum dilatih' },
   warna: { red: 'merah', blue: 'biru', yellow: 'kuning', green: 'hijau', pink: 'merah muda', purple: 'ungu', orange: 'oranye', brown: 'cokelat', polos: 'putih' },

@@ -5,6 +5,7 @@
    Fakta yang harus ditulis diturunkan otomatis dari beda Kamarku dengan tebakan Printer (js/engine/kalimat.js):
    tebakan = warna bawaan benda (polos), ukuran sedang, jumlah satu, tanpa letak (tempat biasa = tempat di Kamarku).
    Kolom per ruangan:
+   - fokus: tag keterampilan utama ruangan, didahulukan di Hasil Ruangan;
    - benda: Kamarku; bawaan: benda yang sudah tercetak di kamar Zuzu (Kitchen: kulkas di tempat lain);
    - urutanFakta: saran urutan (penanda yang berdenyut berikutnya); murid boleh memilih penanda lain;
    - kataEja + ejaPengecoh: Kata Baru dan huruf pengecoh dari kesalahan nyata (T0: 1, T1-T2: 2, T3: 3);
@@ -28,6 +29,7 @@
 
     /* ---------------------------------------------------------------- 1 Bedroom: onboarding, There is a, warna */
     bedroom: {
+      fokus: ['ada', 'sifat'],
       kata: 'bedroom', label: 'Bedroom', ikon: 'kasur', latar: 'kamar_bedroom', lihat: 'bed',
       /* Warna bawaan lampu dan jam = polos, jadi keduanya cukup ditulis "There is a ...". */
       benda: [
@@ -61,6 +63,7 @@
 
     /* ---------------------------------------------------------------- 2 Living Room: sifat sebelum benda, big/small, a/an */
     livingroom: {
+      fokus: ['sifat', 'ada'],
       kata: 'living room', label: 'Living Room', ikon: 'sofa', latar: 'kamar_livingroom', lihat: 'sofa', sifatDepan: true,
       kenalan: ['ukuran', 'adaJamak', 'aAn'],
       /* hijau (sofa) dan ungu (karpet): pasangan yang aman bagi murid buta warna */
@@ -96,6 +99,7 @@
 
     /* ---------------------------------------------------------------- 3 Kitchen: letak on, under, next to; is wajib */
     kitchen: {
+      fokus: ['letak'],
       kata: 'kitchen', label: 'Kitchen', ikon: 'panci', latar: 'kamar_kitchen', lihat: 'stove', letakP5: true,
       kenalan: ['the', 'letak'],
       benda: [
@@ -138,6 +142,7 @@
 
     /* ---------------------------------------------------------------- 4 Bathroom: jamak (angka + -s + are), in */
     bathroom: {
+      fokus: ['jamak', 'letak'],
       kata: 'bathroom', label: 'Bathroom', ikon: 'bebek', latar: 'kamar_bathroom', lihat: 'mirror',
       kenalan: ['jamak', 'in'],
       benda: [
@@ -178,6 +183,7 @@
 
     /* ---------------------------------------------------------------- 5 Dining Room: gabungan, behind, menyusun surat */
     diningroom: {
+      fokus: ['letak', 'jamak'],
       kata: 'dining room', label: 'Dining Room', ikon: 'piring', latar: 'kamar_diningroom', lihat: 'table', sifatDepan: true, letakP5: true,
       susunSurat: true, kenalan: ['behind'],
       /* kursi biru, mangkuk cokelat (merah-cokelat dihindari karena sulit dibedakan murid buta warna) */

@@ -196,12 +196,14 @@
     gambarPenanda();
     if (!S.pandu) {
       var t;
-      if (S.ulang) t = fmt(STR.arahan[S.ulang.cadangan.pesan] || STR.arahan.ulang, { arti: artiBenda(f.benda) });
+      /* {arti} dan {Arti} selalu diisi bersama, supaya penanda mentah tidak pernah tampil */
+      var isi = { arti: artiBenda(f.benda), Arti: besarAwal(artiBenda(f.benda) || '') };
+      if (S.ulang) t = fmt(STR.arahan[S.ulang.cadangan.pesan] || STR.arahan.ulang, isi);
       else if (f.jenis === 'pembuka') t = STR.arahan.pembuka;
-      else if (f.jenis === 'ada') t = fmt(STR.arahan.ada, { arti: artiBenda(f.benda) });
-      else if (f.jenis === 'letak') t = fmt(STR.arahan.letak, { Arti: besarAwal(artiBenda(f.benda)) });
-      else if (f.jenis === 'ukuran') t = fmt(STR.arahan.ukuran, { Arti: besarAwal(artiBenda(f.benda)) });
-      else t = fmt(STR.arahan.beda, { Arti: besarAwal(artiBenda(f.benda)) });
+      else if (f.jenis === 'ada') t = fmt(STR.arahan.ada, isi);
+      else if (f.jenis === 'letak') t = fmt(STR.arahan.letak, isi);
+      else if (f.jenis === 'ukuran') t = fmt(STR.arahan.ukuran, isi);
+      else t = fmt(STR.arahan.beda, isi);
       pip(t);
     }
     UI.idle.atur(isyaratDiam);
@@ -237,6 +239,7 @@
         S.eja = null;
         S.kenal.push(kata);
         Save.kenalKata(kata);
+        S.dieja.push(kata); Save.catatEja(kata);
         if (!S.pandu) { Save.catat('eja', !h.petunjuk2); tambahStat('eja', !h.petunjuk2); }
         Save.save();
         pip(fmt(STR.eja.selesai, { kata: kata }), false);
@@ -867,7 +870,7 @@
       var bintang = catatSelesai(S.id);
       /* ruangan selesai = hook pasti sudah dilewati (juga bila hook diulang lewat Jeda) */
       if (!Save.data.hook) { Save.data.hook = true; Save.save(); }
-      Scenes.go('hasil', { ruang: S.id, bintang: bintang, tambah: S.bintangDapat, stat: S.stat, ulang: S.ulangSelesai, santai: !!Save.data.settings.santai, petunjuk3: S.petunjuk3 });
+      Scenes.go('hasil', { ruang: S.id, bintang: bintang, tambah: S.bintangDapat, stat: S.stat, kalimat: S.catatan.map(function (x) { return x.teks; }).concat([S.penutup]), kata: S.dieja, ulang: S.ulangSelesai, santai: !!Save.data.settings.santai, petunjuk3: S.petunjuk3 });
     });
   }
 
@@ -1011,7 +1014,7 @@
         hook: !!p.hook, pandu: 0, kenal: (R.siap || []).slice().concat(p.hook ? ['bed'] : []),
         adaptif: new Adaptif(0, 3, Save.data.tingkat), tingkat: Save.data.tingkat, benih: 1 + Math.floor(Math.random() * 100000),
         fokus: null, fokusBenda: null, tahap: 'mulai', sibuk: false, galat: { n: 0, tag: {}, petunjuk3: false },
-        catatan: [], stat: {}, antreUlang: [], ulangSelesai: 0, ulang: null, petunjuk3: 0, dihitung: 0, benarAwal: 0, bintangDapat: 0,
+        catatan: [], dieja: [], stat: {}, antreUlang: [], ulangSelesai: 0, ulang: null, petunjuk3: 0, dihitung: 0, benarAwal: 0, bintangDapat: 0,
         printerX: R.printer, zuzuX: R.zuzu[0], zuzuY: R.zuzu[1], eks: 'netral', bicara: false, nKlip: 0, t0: performance.now(), el: { root: root }
       };
       if (U.TEST) S.benih = 7;
@@ -1152,7 +1155,12 @@
         if (S.tahap === 'kirim') return ['kirim'];
         if (S.tahap === 'surat-urut') { var p1 = S.el.pilihan && S.el.pilihan.querySelector('[data-benar="1"]'); return p1 ? [p1.dataset.id] : []; }
         if (S.tahap !== 'tulis' && S.tahap !== 'surat-susun') return [];
-        return langkahKalimat(S.tahap === 'surat-susun' ? ['I like my', S.R.kata] : (S.fokus ? Kalimat.contoh(S.fokus, S.sas) : S.model), { kapital: true, titik: true });
+        var kata = S.tahap === 'surat-susun' ? ['I like my', S.R.kata] : (S.fokus ? Kalimat.contoh(S.fokus, S.sas) : S.model);
+        if (window.__test.pendek && S.fokus && S.fokus.jenis === 'ada' && S.buku.st.mode === 'bebas') {
+          var n = S.fokus.benda, jm = S.sas.benda[n].jumlah, pendek = jm > 1 ? ['there are', Kalimat.angkaKata(jm), Kalimat.jamakDari(n)] : ['there is', Kalimat.artikel(n), n];
+          if (pendek.every(function (w) { return S.buku.st.baki.indexOf(w) >= 0; })) kata = pendek;
+        }
+        return langkahKalimat(kata, { kapital: true, titik: true });
       },
       salah: function () {
         if (!S) return [];

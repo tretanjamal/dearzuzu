@@ -59,6 +59,7 @@
       var G = STR.guru, o = UI.overlay(G.judul, 'panel-guru');
       o.body.appendChild(U.h('p', 'kecil-info', UI.esc(G.pengantar)));
       var tabs = U.h('div', 'daftar-tab'), isi = U.h('div', 'isi-guru');
+      isi.tabIndex = 0;
       isi.setAttribute('data-cek', 'catatan guru');
       ['tag', 'ruang', 'tulisan', 'ringkas'].forEach(function (k, i) {
         var b = Input.button('<span class="label-tombol">' + UI.esc(G.tab[k]) + '</span>', 'ketiga tab', function () {
@@ -89,9 +90,11 @@
       root2.appendChild(latar);
       root2.appendChild(U.h('div', 'zuzu-hasil zuzu-belajar', Seni.potretZuzu(220, 'senang')));
       var panel = U.h('div', 'panel-hasil panel-belajar');
+      /* contoh capaian dari surat yang sudah dikirim dan kata yang sudah dieja */
+      var karya = { kalimat: urutan().reduce(function (o, id) { return o.concat(Save.data.surat[id] || []); }, []), kata: Save.data.eja };
       var daftar = TAG.map(function (t) {
         var s = Save.status(t);
-        return '<li><span>' + UI.kalimatSkill(t, s) + '</span><span class="chip-status status-' + s + '">' + UI.esc(STR.status[s]) + '</span></li>';
+        return '<li><span>' + UI.kalimatSkill(t, s, karya) + '</span><span class="chip-status status-' + s + '">' + UI.esc(STR.status[s]) + '</span></li>';
       }).join('');
       panel.innerHTML = '<div class="judul-hasil" data-cek="judul hasil">' + UI.esc(H.judul) + '</div><p class="sub-belajar">' + UI.esc(H.ajak) + '</p>' +
         '<div class="kuasai"><ul data-cek="daftar hasil belajar">' + daftar + '</ul></div>';

@@ -225,9 +225,10 @@
         return true;
       } catch (e) { return false; }
     },
-    /* kalimat keterampilan (Hasil Ruangan, Hasil Belajarku): awalan menurut status + teks, *...* menjadi bahasa Inggris miring */
-    kalimatSkill: function (tag, status) {
-      var t = (STR.awalanSkill[status] || '') + (STR.skill[tag] || '');
+    /* kalimat keterampilan (Hasil Ruangan, Hasil Belajarku): awalan menurut status + teks dengan contoh dari karya murid,
+       *...* menjadi bahasa Inggris miring */
+    kalimatSkill: function (tag, status, karya) {
+      var t = (STR.awalanSkill[status] || '') + (status === 'belum' ? Capaian.belum(tag) : Capaian.teks(tag, karya));
       t = t.charAt(0).toUpperCase() + t.slice(1);
       return esc(t).replace(/\*([^*]+)\*/g, '<i lang="en">$1</i>');
     },
@@ -407,7 +408,8 @@
     },
     /* teks yang meluap dari kotaknya: elemen bertanda data-cek, badan tombol, dan teks SVG bertanda data-maxw (dipakai uji) */
     cekLuap: function () {
-      var hasil = [];
+      /* penanda teks yang belum diisi kode, mis. {arti}, dihitung sebagai masalah */
+      var hasil = (document.getElementById('stage').innerText.match(/\{\w+\}/g) || []).map(function (x) { return 'penanda mentah ' + x; });
       Array.prototype.forEach.call(document.querySelectorAll('#stage [data-cek], #stage .tombol .badan'), function (el) {
         if (!el.offsetParent) return;
         if (el.scrollWidth > el.clientWidth + 1 || el.scrollHeight > el.clientHeight + 8) hasil.push((el.getAttribute('data-cek') || el.textContent.trim().slice(0, 30)) + ': ' + el.scrollWidth + 'x' + el.scrollHeight + ' > ' + el.clientWidth + 'x' + el.clientHeight);

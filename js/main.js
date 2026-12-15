@@ -73,6 +73,8 @@
         Save.data.hook = true; Save.save();
         Scenes.go('rumahBumi', dari ? { dari: dari } : {});
       },
+      /* bot menulis "There is a sofa." dulu, lalu warna, ukuran, dan letaknya dalam kalimat sendiri */
+      aturPendek: function (b) { window.__test.pendek = !!b; },
       lompat: function (ke, tag) { return Scenes.cur && Scenes.cur.uji && Scenes.cur.uji.lompat ? Scenes.cur.uji.lompat(ke, tag) : false; },
       keHasil: function (p) { Scenes.go('hasil', p || { ruang: 'bedroom', bintang: 3, tambah: 9, stat: { ada: { n: 4, benar: 4 }, sifat: { n: 2, benar: 1 }, tanda: { n: 6, benar: 5 } }, ulang: 1 }); },
       sertifikat: function () { return Sertifikat.png().then(function (b) { return b ? { ukuran: b.size, jenis: b.type } : null; }); },

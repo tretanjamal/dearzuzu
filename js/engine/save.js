@@ -21,6 +21,7 @@
       bintang: 0,           // bintang HUD total
       ruang: {},            // id -> { selesai, bintang, petunjuk3, detik, main, santai }
       kamus: [],            // kata yang sudah dieja atau dipakai (Kamus Kamarku)
+      eja: [],              // kata yang sudah dieja di Kata Baru (contoh di Hasil Belajarku)
       surat: {},            // id -> [kalimat murid] (karya murid tanpa nama)
       impian: [],           // Kamar Impianku: ubin tiap kalimat (untuk menggambar ulang loteng di Rumah Bumi dan Album)
       stiker: {},           // Kalimat Konyol: id ruangan -> [kalimat] (maks. 3 terbaru per ruangan, Album Surat)
@@ -49,6 +50,8 @@
     d.tingkatMaks = Math.min(3, Math.max(d.tingkatMaks, d.tingkat));
     if (!Array.isArray(d.kamus)) d.kamus = [];
     d.kamus = d.kamus.filter(function (w) { return typeof w === 'string' && /^[A-Za-z ]{1,16}$/.test(w); }).slice(0, 80);
+    if (!Array.isArray(d.eja)) d.eja = [];
+    d.eja = d.eja.filter(function (w, i, a) { return typeof w === 'string' && /^[A-Za-z]{1,16}$/.test(w) && a.indexOf(w) === i; }).slice(0, 40);
     ['ruang', 'keterampilan', 'miskonsepsi', 'surat'].forEach(function (n) { if (!isObj(d[n])) d[n] = {}; });
     Object.keys(d.ruang).forEach(function (n) {
       var v = d.ruang[n];
@@ -59,7 +62,7 @@
     });
     Object.keys(d.surat).forEach(function (n) {
       if (!Array.isArray(d.surat[n])) { delete d.surat[n]; return; }
-      d.surat[n] = d.surat[n].filter(function (x) { return typeof x === 'string'; }).slice(0, 12).map(function (x) { return teksAman(x, 80); });
+      d.surat[n] = d.surat[n].filter(function (x) { return typeof x === 'string'; }).slice(0, 16).map(function (x) { return teksAman(x, 80); });
     });
     if (typeof d.tamat !== 'boolean') d.tamat = false;
     if (!isObj(d.stiker)) d.stiker = {};
@@ -100,6 +103,7 @@
     catatUlang: function (tag, benar) { var s = slot(tag); s.ulang++; if (benar) s.ulangBenar++; },
     catatMis: function (kode) { if (kode) Save.data.miskonsepsi[kode] = (Save.data.miskonsepsi[kode] || 0) + 1; },
     kenalKata: function (w) { if (Save.data.kamus.indexOf(w) < 0) { Save.data.kamus.push(w); } },
+    catatEja: function (w) { if (Save.data.eja.indexOf(w) < 0) { Save.data.eja.push(w); } },
     kenalKonsep: function (id) { if (Save.data.kenalan.indexOf(id) < 0) { Save.data.kenalan.push(id); } },
     /* status untuk Hasil Belajarku dan Catatan untuk Guru */
     status: function (tag) {
@@ -122,7 +126,7 @@
       };
       Save.save();
     },
-    simpanSurat: function (id, kalimat) { Save.data.surat[id] = kalimat.slice(0, 12).map(function (x) { return teksAman(x, 80); }); Save.save(); },
+    simpanSurat: function (id, kalimat) { Save.data.surat[id] = kalimat.slice(0, 16).map(function (x) { return teksAman(x, 80); }); Save.save(); },
     simpanStiker: function (id, teks) { var a = Save.data.stiker[id] || (Save.data.stiker[id] = []); a.push(teksAman(teks, 80)); Save.data.stiker[id] = a.slice(-3); Save.save(); },
     simpanImpian: function (daftarUbin) { Save.data.impian = daftarUbin.slice(0, 10).map(function (k) { return k.slice(0, 12); }); Save.save(); },
     aturTingkat: function (t) { Save.data.tingkat = t; Save.data.tingkatMaks = Math.max(Save.data.tingkatMaks || 0, t); },

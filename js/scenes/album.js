@@ -33,7 +33,7 @@
         Array.prototype.forEach.call(deret.querySelectorAll('.perangko-album'), function (b) { b.classList.toggle('aktif', b.dataset.id === 'album-' + id); });
         var R = RUANGAN[id], surat = Save.data.surat[id] || [], stiker = (Save.data.stiker || {})[id] || [];
         var h = '<div class="surat-album"><img class="gambar-album" alt="" draggable="false" src="' + gambarRuang(id) + '">' +
-          '<div class="kertas-album" lang="en" data-cek="surat album"><p class="sapa-surat">' + UI.esc(STR.surat.pembuka) + '</p>' +
+          '<div class="kertas-album' + (surat.length > 9 ? ' dua-kolom' : '') + '" lang="en" data-cek="surat album"><p class="sapa-surat">' + UI.esc(STR.surat.pembuka) + '</p>' +
           surat.map(function (t) { return '<p>' + UI.esc(t) + '</p>'; }).join('') + '<p class="ttd-surat">' + UI.esc(STR.surat.ttd) + '</p></div></div>';
         if (id !== 'impian') h += '<div class="stiker-album"><b>' + UI.esc(T.stiker) + '</b>' + (stiker.length ? stiker.map(function (t) { return '<span class="chip-stiker" lang="en">' + Seni.ikon('bintang', 26) + UI.esc(t) + '</span>'; }).join('') : '<span class="kecil-info">' + UI.esc(T.tanpaStiker) + '</span>') + '</div>';
         isi.innerHTML = h;

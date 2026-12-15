@@ -14,8 +14,10 @@
         return '<p class="baris-surat' + panjang + '" lang="en"' + (k.pola ? ' data-pola="' + k.pola + '"' : '') + '>' + UI.esc(teks) + '</p>';
       });
       if (o.susun) baris.unshift('<p class="baris-surat slot-pembuka kosong" aria-hidden="true"></p>');
+      /* sapaan, penutup, dan tanda tangan ikut dihitung; kertas memuat 14 baris (HP: 12), selebihnya baris dirapatkan */
+      var nBaris = baris.length + 3, padat = (nBaris > 14 ? ' padat' : '') + (nBaris > 12 ? ' padat-hp' : '');
       el.innerHTML = '<div class="selotip-surat kiri" aria-hidden="true"></div><div class="selotip-surat kanan" aria-hidden="true"></div>' +
-        '<div class="isi-surat' + (o.kalimat.length > 3 ? ' dua-kolom' : '') + '" data-cek="isi surat">' +
+        '<div class="isi-surat' + (o.kalimat.length > 3 ? ' dua-kolom' : '') + padat + '" data-cek="isi surat">' +
         '<p class="sapa-surat" lang="en">' + UI.esc(STR.surat.pembuka) + '</p>' + baris.join('') +
         '<p class="baris-surat penutup-surat kosong" lang="en" data-cek="penutup surat"></p>' +
         '<p class="ttd-surat" lang="en">' + UI.esc(STR.surat.ttd) + '</p></div>' +

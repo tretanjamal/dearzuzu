@@ -20,12 +20,13 @@
       var panel = U.h('div', 'panel-hasil');
       var bintang = '';
       for (var i = 0; i < 3; i++) bintang += '<span class="slot-bintang" data-i="' + i + '">' + Seni.ikon('bintang', 88, false) + '</span>';
-      /* paling banyak 3 keterampilan yang paling sering dilatih di ruangan ini */
-      var stat = p.stat || {}, daftar = '';
-      Object.keys(stat).filter(function (tag) { return stat[tag].n && STR.skill[tag]; }).sort(function (a, b) { return stat[b].n - stat[a].n; }).slice(0, 3).forEach(function (tag) {
+      /* paling banyak 3 keterampilan: materi utama ruangan ini dulu, lalu yang paling sering dilatih; contohnya kalimat murid sendiri */
+      var stat = p.stat || {}, daftar = '', fokus = R.fokus || [];
+      function utama(tag) { var i = fokus.indexOf(tag); return i < 0 ? fokus.length : i; }
+      Object.keys(stat).filter(function (tag) { return stat[tag].n && STR.skill[tag]; }).sort(function (a, b) { return utama(a) - utama(b) || stat[b].n - stat[a].n; }).slice(0, 3).forEach(function (tag) {
         /* status di sini menurut ruangan ini saja (status Dikuasai/Berkembang lintas ruangan ada di Hasil Belajarku, Fase 3) */
         var s = stat[tag], hebat = s.benar / s.n >= 0.8;
-        daftar += '<li><span>' + UI.kalimatSkill(tag, hebat ? 'dikuasai' : 'berkembang') + '</span><span class="chip-status status-' + (hebat ? 'hebat' : 'latih') + '">' + UI.esc(hebat ? H.hebat : H.latih) + '</span></li>';
+        daftar += '<li><span>' + UI.kalimatSkill(tag, hebat ? 'dikuasai' : 'berkembang', { kalimat: p.kalimat, kata: p.kata }) + '</span><span class="chip-status status-' + (hebat ? 'hebat' : 'latih') + '">' + UI.esc(hebat ? H.hebat : H.latih) + '</span></li>';
       });
       panel.innerHTML = '<div class="judul-hasil" data-cek="judul hasil">' + UI.esc(U.fmt(H.judul, { ruang: R.label })) + '</div>' +
         '<div class="bintang-hasil" role="img" aria-label="' + UI.esc(U.fmt(H.bintang, { n: p.bintang })) + '">' + bintang + '</div>' +
