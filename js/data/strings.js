@@ -155,7 +155,7 @@ window.STR = {
   /* Hasil Ruangan (GDD 8) */
   hasil: {
     judul: '{ruang} selesai!', bintang: '{n} dari 3 bintang', tambah: 'Bintang terkumpul: +{n}', perangko: 'Perangko baru untuk Album Surat!',
-    bisa: 'Hari ini kamu bisa:', ulang: 'Termasuk {n} Kalimat Ulang untuk latihan.', santai: 'Dimainkan dengan Mode Santai.',
+    bisa: 'Hari ini kamu berlatih:', ulang: 'Termasuk {n} Kalimat Ulang untuk latihan.', santai: 'Dimainkan dengan Mode Santai.',
     hebat: 'Hebat!', latih: 'Terus berlatih'
   },
   /* kalimat Hasil Belajarku per tag (GDD 4), bahasa anak */
@@ -168,7 +168,7 @@ window.STR = {
     warna: 'menulis warna benda',
     letak: 'menulis letak benda',
     jamak: 'menulis jumlah benda',
-    tanda: 'memulai kalimat dengan huruf kapital dan mengakhirinya dengan titik',
+    tanda: 'memakai huruf kapital di awal dan titik di akhir kalimat',
     teks: 'menulis surat tentang ruangan'
   },
   /* contoh hanya untuk keterampilan yang belum dilatih; yang sudah dilatih memakai kalimat murid sendiri (js/engine/capaian.js) */

@@ -443,10 +443,11 @@ button { font-family: inherit; color: inherit; }
 .bintang-hasil svg { display: block; }
 .sub-hasil { display: flex; gap: 14px; align-items: center; font: 700 28px/1 var(--font-judul); }
 .sub-hasil svg { display: block; }
-.catatan-perangko { font: 700 22px/1.2 var(--font-isi); color: var(--teks-ungu); }
+.sub-hasil span { white-space: nowrap; }
+.catatan-perangko { font: 700 20px/1.2 var(--font-isi); color: var(--teks-ungu); }
 .kuasai { width: 100%; padding: 10px 18px; border-radius: 18px; background: #EFE9FD; border: 3px solid var(--ungu-terang); }
 .kuasai h2 { margin: 0 0 6px; font: 700 26px/1.1 var(--font-judul); }
-.kuasai ul { margin: 0; padding-left: 0; list-style: none; font: 700 22px/1.3 var(--font-isi); }
+.kuasai ul { margin: 0; padding-left: 0; list-style: none; font: 700 22px/1.2 var(--font-isi); }
 .kuasai li { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin: 4px 0; }
 .chip-status { flex: none; padding: 0 12px; border-radius: 12px; border: 3px solid var(--tinta); font: 700 20px/28px var(--font-isi); }
 .chip-status.status-dikuasai { background: var(--mint-terang); }
@@ -584,7 +585,10 @@ button { font-family: inherit; color: inherit; }
 /* ---------- Hasil Belajarku dan Catatan untuk Guru ---------- */
 .panel-belajar { left: 350px; width: 900px; gap: 10px; }
 .sub-belajar { margin: 0; font: 700 24px/1.2 var(--font-isi); color: var(--teks-ungu); }
-.panel-belajar .kuasai ul { font-size: 23px; }
+/* tujuh keterampilan bisa dua baris semua (awalan panjang + contoh), jadi barisnya dirapatkan */
+.panel-belajar .kuasai { padding: 6px 16px; }
+.panel-belajar .kuasai ul { font-size: 23px; line-height: 1.16; }
+.panel-belajar .kuasai li { margin: 2px 0; }
 .panel-belajar .kuasai li.masuk { animation: masuk-baris .3s cubic-bezier(.34, 1.56, .64, 1); }
 .zuzu-belajar { left: 90px; top: 300px; }
 .panel-guru { width: 1180px; }
@@ -749,6 +753,8 @@ body.foto *, body.kurangi-gerak * { animation: none !important; transition: none
 .hp .tombol.chip-kamus { height: 92px; }
 .hp .kata-kamus { font-size: 32px; line-height: 34px; }
 .hp .arti-kamus, .hp .jamak-kamus { font-size: 24px; line-height: 28px; }
+.hp .kartu-kamus:not(.kartu-letak):not(.kartu-ukuran) .gambar-kamus svg { height: 74px; }
+.hp .kartu-kamus .arti-kamus, .hp .kartu-kamus .jamak-kamus { font-size: 23px; line-height: 25px; }
 .hp .tombol.baris-pola { height: 92px; }
 .hp .pola-en { font-size: 26px; line-height: 30px; }
 .hp .grid-pola { gap: 8px 16px; }
@@ -766,8 +772,10 @@ body.foto *, body.kurangi-gerak * { animation: none !important; transition: none
 .hp .kuasai ul { font-size: 25px; }
 /* Hasil Ruangan di HP: tiga kalimat "Aku sedang belajar ..." bisa tiga baris masing-masing, jadi panel dirapatkan */
 .hp .panel-hasil { gap: 6px; padding-top: 14px; padding-bottom: 14px; }
+.hp .judul-hasil { line-height: 56px; }
+.hp .bintang-hasil { height: 84px; }
 .hp .panel-hasil .kuasai { padding: 6px 14px; }
-.hp .panel-hasil .kuasai ul { font-size: 24px; line-height: 1.18; }
+.hp .panel-hasil .kuasai ul { font-size: 23px; line-height: 1.16; }
 .hp .panel-hasil .kuasai li { margin: 2px 0; }
 .hp .ajak-kamus { display: none; }
 /* HP: Rumah Bumi, katalog Kamar Impian, tab baki (target minimal 44 px fisik) */

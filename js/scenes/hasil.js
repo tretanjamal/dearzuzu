@@ -32,8 +32,7 @@
         '<div class="bintang-hasil" role="img" aria-label="' + UI.esc(U.fmt(H.bintang, { n: p.bintang })) + '">' + bintang + '</div>' +
         '<div class="sub-hasil">' + UI.ikon('bintang', 44) + '<span class="nilai-hasil">' + UI.esc(U.fmt(H.tambah, { n: 0 })) + '</span><span class="catatan-perangko">' + UI.esc(H.perangko) + '</span></div>' +
         (daftar ? '<div class="kuasai"><h2>' + UI.esc(H.bisa) + '</h2><ul data-cek="daftar hasil">' + daftar + '</ul></div>' : '') +
-        (p.ulang ? '<p class="catatan-hasil">' + UI.esc(U.fmt(H.ulang, { n: p.ulang })) + '</p>' : '') +
-        (p.santai ? '<p class="catatan-hasil">' + UI.esc(H.santai) + '</p>' : '');
+        (p.ulang || p.santai ? '<p class="catatan-hasil">' + UI.esc([p.ulang ? U.fmt(H.ulang, { n: p.ulang }) : '', p.santai ? H.santai : ''].join(' ').trim()) + '</p>' : '');
       var baris = U.h('div', 'baris-tombol');
       var lanjut = Input.button('<span class="label-tombol">' + STR.tombol.lanjut + '</span>', 'utama alir lebar', function () { Scenes.go('rumahBumi', { dari: p.ruang }); }, { id: 'lanjut' });
       var lagi = Input.button('<span class="label-tombol">' + STR.tombol.mainLagi + '</span>', 'ketiga alir lebar', function () { Scenes.go('ruang', { ruang: p.ruang || 'bedroom', hook: false }); }, { id: 'main-lagi' });
