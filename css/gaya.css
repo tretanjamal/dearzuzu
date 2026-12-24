@@ -330,8 +330,11 @@ button { font-family: inherit; color: inherit; }
 .nama-pengembang { font: 700 44px/1.1 var(--font-judul); }
 .prestasi { grid-column: 1 / -1; }
 .prestasi .daftar-info { margin-top: 6px; }
+.bawah-pengembang { grid-column: 1 / -1; display: flex; justify-content: space-between; gap: 24px; padding-top: 8px; border-top: 3px solid var(--ungu-terang); color: var(--teks-ungu); white-space: nowrap; }
 .geser-pengembang { display: flex; align-items: center; gap: 18px; }
-.geser-pengembang .kartu-pengembang { width: 860px; min-height: 450px; align-content: center; }
+.geser-pengembang .kartu-pengembang { width: 860px; min-height: 450px; align-content: center; line-height: 1.22; row-gap: 8px; }
+.geser-pengembang .foto-pengembang { width: 186px; height: 186px; }
+.geser-pengembang .data-pengembang { gap: 1px; }
 .tombol.ikon.panah-kiri svg { transform: scaleX(-1); }
 .baris-ikon { display: inline-flex; align-items: center; gap: 10px; }
 .baris-ikon img { width: 32px; height: 32px; flex: none; }
@@ -737,7 +740,7 @@ body.foto *, body.kurangi-gerak * { animation: none !important; transition: none
 .hp .tombol.tombol-kirim { width: 190px; height: 104px; }
 .hp .pilihan-penutup { left: 12px; top: 404px; width: 1256px; height: 306px; flex-direction: column; gap: 10px; padding: 10px 40px; }
 .hp .tombol.kartu-pilih { flex: none; width: 100%; height: 92px; font-size: 34px; }
-.hp .panel-pengembang .kartu-pengembang { font-size: 26px; }
+.hp .panel-pengembang .kartu-pengembang { font-size: 25px; }
 .hp .urutan-pengembang { font-size: 24px; }
 .hp .grid-kamus { grid-template-columns: repeat(4, 250px); gap: 10px 16px; }
 .hp .isi-kamus { height: 494px; gap: 8px; }

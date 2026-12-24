@@ -277,7 +277,8 @@
           var p = P[ke], foto = Seni.gambar(p.foto);
           kartu.innerHTML = '<div class="foto-pengembang">' + (foto ? '<img src="' + foto + '" alt="' + esc(p.fotoAlt) + '">' : Seni.potretZuzu(180)) + '</div>' +
             '<div class="data-pengembang"><b class="nama-pengembang">' + esc(p.nama) + '</b>' + p.baris.map(barisData).join('') + '<span>' + esc(D.tahun) + '</span></div>' +
-            (p.daftar ? '<div class="prestasi"><b>' + esc(p.daftarJudul) + '</b>' + daftar(p.daftar) + '</div>' : '');
+            (p.daftar ? '<div class="prestasi"><b>' + esc(p.daftarJudul) + '</b>' + daftar(p.daftar) + '</div>' : '') +
+            (p.bawah ? '<div class="bawah-pengembang">' + p.bawah.map(function (t) { return '<span>' + esc(t) + '</span>'; }).join('') + '</div>' : '');
           kartu.classList.toggle('tanpa-daftar', !p.daftar);
           urutan.textContent = U.fmt(D.urutan, { n: ke + 1, t: P.length });
         };
